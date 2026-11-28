@@ -17,13 +17,16 @@ public class EstadoArchivoRegistroDTO {
     @NotNull
     private LocalDateTime updatedAt;
 
+    private String adminName;
+
     public EstadoArchivoRegistroDTO() {}
 
-    public EstadoArchivoRegistroDTO(String recordId, boolean archived, String action, LocalDateTime updatedAt) {
+    public EstadoArchivoRegistroDTO(String recordId, boolean archived, String action, LocalDateTime updatedAt, String adminName) {
         this.recordId = recordId;
         this.archived = archived;
         this.action = action;
         this.updatedAt = updatedAt;
+        this.adminName = adminName;
     }
 
     public String getRecordId() { return recordId; }
@@ -34,4 +37,6 @@ public class EstadoArchivoRegistroDTO {
     public void setAction(String action) { this.action = action; }
     public LocalDateTime getUpdatedAt() { return updatedAt; }
     public void setUpdatedAt(LocalDateTime updatedAt) { this.updatedAt = updatedAt; }
+    public String getAdminName() { return adminName; }
+    public void setAdminName(String adminName) { this.adminName = adminName; }
 }

@@ -242,7 +242,7 @@ public class RegistroTerrenoService {
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Registro no encontrado"));
         registro.setArchived(archived);
         registroRepository.save(registro);
-        return new EstadoArchivoRegistroDTO(registro.getId(), registro.isArchived(), actionLabel, LocalDateTime.now());
+        return new EstadoArchivoRegistroDTO(registro.getId(), registro.isArchived(), actionLabel, LocalDateTime.now(), registro.getTechnician().getName());
     }
 
     public List<HistorialCambioDTO> getHistorial(String recordId) {
