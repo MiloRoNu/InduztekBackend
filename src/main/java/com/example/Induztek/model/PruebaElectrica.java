@@ -25,7 +25,10 @@ public class PruebaElectrica {
     private RegistroTerreno record;
 
     @Column(nullable = false)
-    private Double insulation;
+    private Double insulationA;
+
+    @Column(nullable = false)
+    private Double insulationV;
 
     @Column(nullable = false)
     private Double contact;
@@ -45,11 +48,12 @@ public class PruebaElectrica {
 
     public PruebaElectrica() {}
 
-    public PruebaElectrica(String id, RegistroTerreno record, Double insulation, Double contact,
+    public PruebaElectrica(String id, RegistroTerreno record, Double insulationA, Double insulationV, Double contact,
                            Double voltage, Double current, VeredictoPrueba verdict, String technicalNotes) {
         this.id = id;
         this.record = record;
-        this.insulation = insulation;
+        this.insulationA = insulationA;
+        this.insulationV = insulationV;
         this.contact = contact;
         this.voltage = voltage;
         this.current = current;
@@ -61,8 +65,10 @@ public class PruebaElectrica {
     public void setId(String id) { this.id = id; }
     public RegistroTerreno getRecord() { return record; }
     public void setRecord(RegistroTerreno record) { this.record = record; }
-    public Double getInsulation() { return insulation; }
-    public void setInsulation(Double insulation) { this.insulation = insulation; }
+    public Double getInsulationA() { return insulationA; }
+    public void setInsulationA(Double insulationA) { this.insulationA = insulationA; }
+    public Double getInsulationV() { return insulationV; }
+    public void setInsulationV(Double insulationV) { this.insulationV = insulationV; }
     public Double getContact() { return contact; }
     public void setContact(Double contact) { this.contact = contact; }
     public Double getVoltage() { return voltage; }

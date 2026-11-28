@@ -6,7 +6,10 @@ import jakarta.validation.constraints.NotNull;
 
 public class PruebaElectricaDTO {
     @NotNull
-    private Double insulation;
+    private Double insulationA;
+
+    @NotNull
+    private Double insulationV;
 
     @NotNull
     private Double contact;
@@ -24,8 +27,9 @@ public class PruebaElectricaDTO {
 
     public PruebaElectricaDTO() {}
 
-    public PruebaElectricaDTO(Double insulation, Double contact, Double voltage, Double current, VeredictoPrueba verdict, String technicalNotes) {
-        this.insulation = insulation;
+    public PruebaElectricaDTO(Double insulationA, Double insulationV, Double contact, Double voltage, Double current, VeredictoPrueba verdict, String technicalNotes) {
+        this.insulationA = insulationA;
+        this.insulationV = insulationV;
         this.contact = contact;
         this.voltage = voltage;
         this.current = current;
@@ -33,8 +37,10 @@ public class PruebaElectricaDTO {
         this.technicalNotes = technicalNotes;
     }
 
-    public Double getInsulation() { return insulation; }
-    public void setInsulation(Double insulation) { this.insulation = insulation; }
+    public Double getInsulationA() { return insulationA; }
+    public void setInsulationA(Double insulationA) { this.insulationA = insulationA; }
+    public Double getInsulationV() { return insulationV; }
+    public void setInsulationV(Double insulationV) { this.insulationV = insulationV; }
     public Double getContact() { return contact; }
     public void setContact(Double contact) { this.contact = contact; }
     public Double getVoltage() { return voltage; }

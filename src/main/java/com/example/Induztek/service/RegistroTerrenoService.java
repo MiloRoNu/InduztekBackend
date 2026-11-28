@@ -86,7 +86,7 @@ public class RegistroTerrenoService {
                             .toList();
                     PruebaElectrica pe = prev.getElectricalTest();
                     PruebaElectricaDTO testDto = pe != null
-                            ? new PruebaElectricaDTO(pe.getInsulation(), pe.getContact(), pe.getVoltage(), pe.getCurrent(), pe.getVerdict(), pe.getTechnicalNotes())
+                            ? new PruebaElectricaDTO(pe.getInsulationA(), pe.getInsulationV(), pe.getContact(), pe.getVoltage(), pe.getCurrent(), pe.getVerdict(), pe.getTechnicalNotes())
                             : null;
                     return new RegistroComparacionDTO(
                             prev.getId(),
@@ -161,7 +161,8 @@ public class RegistroTerrenoService {
                 PruebaElectrica prueba = new PruebaElectrica(
                         UUID.randomUUID().toString(),
                         registro,
-                        testDto.getInsulation(),
+                        testDto.getInsulationA(),
+                        testDto.getInsulationV(),
                         testDto.getContact(),
                         testDto.getVoltage(),
                         testDto.getCurrent(),
@@ -190,9 +191,13 @@ public class RegistroTerrenoService {
         PruebaElectrica prueba = registro.getElectricalTest();
         PruebaElectricaDTO nuevoTest = dto.getElectricalTest();
         if (prueba != null && nuevoTest != null) {
-            if (!Objects.equals(prueba.getInsulation(), nuevoTest.getInsulation())) {
-                changedFields.add("insulation");
-                prueba.setInsulation(nuevoTest.getInsulation());
+            if (!Objects.equals(prueba.getInsulationA(), nuevoTest.getInsulationA())) {
+                changedFields.add("insulationA");
+                prueba.setInsulationA(nuevoTest.getInsulationA());
+            }
+            if (!Objects.equals(prueba.getInsulationV(), nuevoTest.getInsulationV())) {
+                changedFields.add("insulationV");
+                prueba.setInsulationV(nuevoTest.getInsulationV());
             }
             if (!Objects.equals(prueba.getContact(), nuevoTest.getContact())) {
                 changedFields.add("contact");
@@ -266,7 +271,7 @@ public class RegistroTerrenoService {
                 .toList();
         PruebaElectrica pe = reg.getElectricalTest();
         PruebaElectricaDTO testDto = pe != null
-                ? new PruebaElectricaDTO(pe.getInsulation(), pe.getContact(), pe.getVoltage(), pe.getCurrent(), pe.getVerdict(), pe.getTechnicalNotes())
+                ? new PruebaElectricaDTO(pe.getInsulationA(), pe.getInsulationV(), pe.getContact(), pe.getVoltage(), pe.getCurrent(), pe.getVerdict(), pe.getTechnicalNotes())
                 : null;
 
         return new RegistroTerrenoResponseDTO(
