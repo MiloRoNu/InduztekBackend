@@ -288,6 +288,8 @@ public class RegistroTerrenoService {
                 reg.getTechnician().getUsername(),
                 reg.getTechnician().getName(),
                 reg.getCodEquipo(),
+                reg.getAdminUsernameArchived(),
+                reg.getArchivedAt(),
                 reg.getCreatedAt(),
                 reg.getPhotoUrl(),
                 reg.isArchived(),

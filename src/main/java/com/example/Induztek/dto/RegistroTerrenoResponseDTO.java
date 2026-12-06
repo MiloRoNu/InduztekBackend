@@ -65,7 +65,7 @@ public class RegistroTerrenoResponseDTO {
                                       String technicianId,
                                       String technicianUsername,
                                       String technicianName,
-                                      String codEquipo, LocalDateTime createdAt,
+                                      String codEquipo, String adminUsernameArchived, LocalDateTime archivedAt, LocalDateTime createdAt,
                                       String photoUrl, boolean archived,
                                       List<DetalleMantenimientoDTO> maintenanceItems,
                                       PruebaElectricaDTO electricalTest, String generalObservations) {
