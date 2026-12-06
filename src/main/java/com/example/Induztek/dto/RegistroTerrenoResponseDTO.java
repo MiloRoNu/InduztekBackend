@@ -80,6 +80,8 @@ public class RegistroTerrenoResponseDTO {
         this.technicianUsername = technicianUsername;
         this.technicianName = technicianName;
         this.codEquipo = codEquipo;
+        this.adminUsernameArchived = adminUsernameArchived;
+        this.archivedAt = archivedAt;
         this.createdAt = createdAt;
         this.photoUrl = photoUrl;
         this.archived = archived;
@@ -110,6 +112,10 @@ public class RegistroTerrenoResponseDTO {
     public void setTechnicianName(String technicianName) { this.technicianName = technicianName; }
     public String getCodEquipo() { return codEquipo; }
     public void setCodEquipo(String codEquipo) { this.codEquipo = codEquipo; }
+    public String getAdminUsernameArchived() { return adminUsernameArchived; }
+    public void setAdminUsernameArchived(String adminUsernameArchived) { this.adminUsernameArchived = adminUsernameArchived; }
+    public LocalDateTime getArchivedAt() { return archivedAt; }
+    public void setArchivedAt(LocalDateTime archivedAt) { this.archivedAt = archivedAt; }
     public LocalDateTime getCreatedAt() { return createdAt; }
     public void setCreatedAt(LocalDateTime createdAt) { this.createdAt = createdAt; }
     public String getPhotoUrl() { return photoUrl; }
