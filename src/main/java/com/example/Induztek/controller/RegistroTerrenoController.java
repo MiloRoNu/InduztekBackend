@@ -1,5 +1,6 @@
 package com.example.Induztek.controller;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 import org.slf4j.Logger;
@@ -10,6 +11,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
@@ -91,12 +93,12 @@ public class RegistroTerrenoController {
     }
 
     @PutMapping("/archive/{id}")
-    public ResponseEntity<EstadoArchivoRegistroDTO> archiveRegistro(@PathVariable String id) {
-        return ResponseEntity.ok(registroService.setArchived(id, true, "ARCHIVED"));
+    public ResponseEntity<EstadoArchivoRegistroDTO> archiveRegistro(@PathVariable String id, @RequestHeader("X-Current-User") String currentAdminUsername) {
+        return ResponseEntity.ok(registroService.setArchived(id, true, "ARCHIVED", currentAdminUsername, LocalDateTime.now()));
     }
 
     @PutMapping("/restore/{id}")
     public ResponseEntity<EstadoArchivoRegistroDTO> restoreRegistro(@PathVariable String id) {
-        return ResponseEntity.ok(registroService.setArchived(id, false, "RESTORED"));
+        return ResponseEntity.ok(registroService.setArchived(id, false, "RESTORED", null, null));
     }
 }

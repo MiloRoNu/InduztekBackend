@@ -40,6 +40,10 @@ public class RegistroTerrenoResponseDTO {
     @NotBlank
     private String codEquipo;
 
+    private String adminUsernameArchived;
+    
+    private LocalDateTime archivedAt;
+
     @NotNull
     private LocalDateTime createdAt;
 

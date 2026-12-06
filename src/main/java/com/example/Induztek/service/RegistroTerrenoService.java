@@ -242,10 +242,12 @@ public class RegistroTerrenoService {
     }
 
     @Transactional
-    public EstadoArchivoRegistroDTO setArchived(String id, boolean archived, String actionLabel) {
+    public EstadoArchivoRegistroDTO setArchived(String id, boolean archived, String actionLabel, String currentAdminUsername, LocalDateTime actionTime) {
         RegistroTerreno registro = registroRepository.findById(id)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Registro no encontrado"));
         registro.setArchived(archived);
+        registro.setAdminUsernameArchived(currentAdminUsername);
+        registro.setArchivedAt(actionTime);
         registroRepository.save(registro);
         return new EstadoArchivoRegistroDTO(registro.getId(), registro.isArchived(), actionLabel, LocalDateTime.now(), registro.getTechnician().getName());
     }

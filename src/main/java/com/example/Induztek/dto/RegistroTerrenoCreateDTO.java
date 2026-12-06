@@ -37,6 +37,7 @@ public class RegistroTerrenoCreateDTO {
     @DecimalMax("180.0")
     private Double userLongitude;
 
+    @NotBlank 
     private String codEquipo;
 
     private String photoUrlOrBase64;

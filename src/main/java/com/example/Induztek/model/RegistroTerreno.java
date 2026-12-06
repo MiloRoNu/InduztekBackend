@@ -54,6 +54,12 @@ public class RegistroTerreno {
     @Column(nullable = false)
     private boolean archived = false;
 
+    @Column(nullable = true)
+    private String adminUsernameArchived;
+
+    @Column(nullable = true)
+    private LocalDateTime archivedAt;
+
     @Column(name = "created_at", nullable = false, updatable = false)
     private LocalDateTime createdAt;
 
@@ -88,6 +94,10 @@ public class RegistroTerreno {
     public void setPhotoUrl(String photoUrl) { this.photoUrl = photoUrl; }
     public boolean isArchived() { return archived; }
     public void setArchived(boolean archived) { this.archived = archived; }
+    public String getAdminUsernameArchived() { return adminUsernameArchived; }
+    public void setAdminUsernameArchived(String adminUsernameArchived) { this.adminUsernameArchived = adminUsernameArchived; }
+    public LocalDateTime getArchivedAt() { return archivedAt; }
+    public void setArchivedAt(LocalDateTime archivedAt) { this.archivedAt = archivedAt; }
     public LocalDateTime getCreatedAt() { return createdAt; }
     public void setCreatedAt(LocalDateTime createdAt) { this.createdAt = createdAt; }
     public List<DetalleMantenimiento> getMaintenanceItems() { return maintenanceItems; }
