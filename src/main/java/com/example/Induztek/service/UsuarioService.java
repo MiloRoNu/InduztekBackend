@@ -68,8 +68,8 @@ public class UsuarioService {
     }
 
     @Transactional
-    public UsuarioResponseDTO update(String id, UsuarioRequestDTO request, String currentAdminUsername) {
-        Usuario user = usuarioRepository.findById(id)
+    public UsuarioResponseDTO update(String username, UsuarioRequestDTO request, String currentAdminUsername) {
+        Usuario user = usuarioRepository.findByUsername(username)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Usuario no encontrado"));
 
         if (user.getUsername().equals(currentAdminUsername) && request.getRole() != RolUsuario.ADMINISTRADOR) {
@@ -93,8 +93,8 @@ public class UsuarioService {
 
 
     @Transactional
-    public void delete(String id, String currentAdminUsername) {
-        Usuario user = usuarioRepository.findById(id)
+    public void delete(String username, String currentAdminUsername) {
+        Usuario user = usuarioRepository.findByUsername(username)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Usuario no encontrado"));
 
         if (user.getUsername().equals(currentAdminUsername)) {
