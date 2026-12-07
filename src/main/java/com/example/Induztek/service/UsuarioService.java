@@ -48,6 +48,12 @@ public class UsuarioService {
                 .toList();
     }
 
+    public UsuarioResponseDTO findByUsername(String username) {
+        Usuario user = usuarioRepository.findByUsername(username)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Usuario no encontrado"));
+        return toResponseDTO(user);
+    }
+
     @Transactional
     public UsuarioResponseDTO create(UsuarioRequestDTO request) {
         if (usuarioRepository.existsByUsername(request.getUsername())) {

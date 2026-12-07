@@ -234,7 +234,9 @@ public class RegistroTerrenoService {
                 registro,
                 LocalDateTime.now(),
                 dto.getEditorUsername(),
-                String.join(", ", changedFields)
+                dto.getEditorName(),
+                String.join(", ", changedFields),
+                dto.getChanges() != null ? dto.getChanges() : new ArrayList<>()
         );
         registro.getHistory().add(log);
 
@@ -262,7 +264,9 @@ public class RegistroTerrenoService {
                         h.getRecord().getId(),
                         h.getEditedAt(),
                         h.getEditedByUsername(),
-                        Arrays.asList(h.getChangedFields().split("\\s*,\\s*"))
+                        h.getEditedByName(),
+                        Arrays.asList(h.getChangedFields().split("\\s*,\\s*")),
+                        h.getChanges()
                 ))
                 .toList();
     }

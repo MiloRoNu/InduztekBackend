@@ -42,6 +42,11 @@ public class AuthAndUsuarioController {
         return ResponseEntity.ok(usuarioService.findAll());
     }
 
+    @GetMapping("/usuarios/{username}")
+    public ResponseEntity<UsuarioResponseDTO> getUsuarioByUsername(@PathVariable String username) {
+        return ResponseEntity.ok(usuarioService.findByUsername(username));
+    }
+
     @PostMapping("/usuarios")
     public ResponseEntity<UsuarioResponseDTO> createUsuario(@Valid @RequestBody UsuarioRequestDTO request) {
         return ResponseEntity.status(HttpStatus.CREATED).body(usuarioService.create(request));

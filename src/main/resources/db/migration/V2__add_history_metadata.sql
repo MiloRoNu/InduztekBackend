@@ -1,0 +1,3 @@
+ALTER TABLE historial_cambios
+    ADD COLUMN IF NOT EXISTS edited_by_name VARCHAR(255) NULL,
+    ADD COLUMN IF NOT EXISTS changes TEXT[] NULL;
