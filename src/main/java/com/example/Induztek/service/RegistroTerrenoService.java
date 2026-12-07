@@ -183,6 +183,10 @@ public class RegistroTerrenoService {
 
         List<String> changedFields = new ArrayList<>();
 
+        if (dto.getCodEquipo() != null) {
+                registro.setCodEquipo(dto.getCodEquipo().trim());
+        }
+
         if (!Objects.equals(registro.getPhotoUrl(), dto.getPhotoUrlOrBase64())) {
             changedFields.add("photoUrl");
             registro.setPhotoUrl(dto.getPhotoUrlOrBase64());
