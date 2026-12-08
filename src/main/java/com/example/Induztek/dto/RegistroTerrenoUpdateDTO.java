@@ -19,7 +19,7 @@ public class RegistroTerrenoUpdateDTO {
     private String photoUrlOrBase64;
 
     @NotNull
-    @Size(min = 7, max = 7)
+    @Size(max = 7, message = "No se pueden tener más de 7 items de mantenimiento")
     private List<@Valid DetalleMantenimientoDTO> maintenanceItems;
 
     @NotNull
