@@ -1,6 +1,7 @@
 package com.example.Induztek.dto;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
 
 import jakarta.validation.constraints.NotBlank;
@@ -58,6 +59,8 @@ public class RegistroTerrenoResponseDTO {
 
     private String generalObservations;
 
+    private List<HistorialCambioDTO> edits = new ArrayList<>();
+
     public RegistroTerrenoResponseDTO() {}
 
     public RegistroTerrenoResponseDTO(String id, String clientId, String clientName, String facilityId,
@@ -68,7 +71,7 @@ public class RegistroTerrenoResponseDTO {
                                       String codEquipo, String adminUsernameArchived, LocalDateTime archivedAt, LocalDateTime createdAt,
                                       String photoUrl, boolean archived,
                                       List<DetalleMantenimientoDTO> maintenanceItems,
-                                      PruebaElectricaDTO electricalTest, String generalObservations) {
+                                      PruebaElectricaDTO electricalTest, String generalObservations, List<HistorialCambioDTO> edits) {
         this.id = id;
         this.clientId = clientId;
         this.clientName = clientName;
@@ -88,6 +91,7 @@ public class RegistroTerrenoResponseDTO {
         this.maintenanceItems = maintenanceItems;
         this.electricalTest = electricalTest;
         this.generalObservations = generalObservations;
+        this.edits = edits != null ? edits : new ArrayList<>();
     }
 
     public String getId() { return id; }
@@ -128,4 +132,6 @@ public class RegistroTerrenoResponseDTO {
     public void setElectricalTest(PruebaElectricaDTO electricalTest) { this.electricalTest = electricalTest; }
     public String getGeneralObservations() { return generalObservations; }
     public void setGeneralObservations(String generalObservations) { this.generalObservations = generalObservations; }
+    public List<HistorialCambioDTO> getEdits() { return edits; }
+    public void setEdits(List<HistorialCambioDTO> edits) { this.edits = edits; }
 }

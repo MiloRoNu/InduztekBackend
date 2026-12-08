@@ -3,6 +3,7 @@ package com.example.Induztek.service;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
@@ -67,6 +68,7 @@ public class RegistroTerrenoService {
         List<RegistroTerreno> list = (equipmentTypeId != null && !equipmentTypeId.isBlank())
                 ? registroRepository.findByArchivedAndEquipmentTypeIdOrderByCreatedAtDesc(archived, equipmentTypeId)
                 : registroRepository.findByArchivedOrderByCreatedAtDesc(archived);
+        
 
         return list.stream().map(this::toResponseDTO).toList();
     }
@@ -284,6 +286,21 @@ public class RegistroTerrenoService {
                 ? new PruebaElectricaDTO(pe.getInsulationA(), pe.getInsulationV(), pe.getContact(), pe.getVoltage(), pe.getCurrent(), pe.getVerdict(), pe.getTechnicalNotes())
                 : null;
 
+        List<HistorialCambioDTO> editsDto = reg.getHistory() == null
+        ? List.of()
+        : reg.getHistory().stream()
+        .sorted(Comparator.comparing(HistorialCambio::getEditedAt, Comparator.nullsLast(Comparator.reverseOrder())))
+        .map(h -> new HistorialCambioDTO(
+                h.getId(),
+                h.getRecord().getId(),
+                h.getEditedAt(),
+                h.getEditedByUsername(),
+                h.getEditedByName(),
+                Arrays.asList(h.getChangedFields().split("\\s*,\\s*")),
+                h.getChanges()
+        ))
+        .toList();
+
         return new RegistroTerrenoResponseDTO(
                 reg.getId(),
                 reg.getClient().getId(),
@@ -303,7 +320,8 @@ public class RegistroTerrenoService {
                 reg.isArchived(),
                 items,
                 testDto,
-                null
+                null,
+                editsDto
         );
     }
 
